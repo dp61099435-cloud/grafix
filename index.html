@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DISEÑO SOS — Soluciones rápidas para los desafíos del diseño | IDC</title>
-  <meta name="description" content="Plataforma web interactiva con asistente de IA, videos tutoriales integrados y biblioteca de soluciones prácticas para estudiantes de Diseño Publicitario del Instituto de Diseño y Comunicación (IDC)." />
+  <title>GRAFIX — Soluciones rápidas para los desafíos del diseño | IDC</title>
+  <meta name="description" content="GRAFIX: plataforma web interactiva con asistente de IA, videos tutoriales integrados y biblioteca de soluciones prácticas para jóvenes creativos y estudiantes de Diseño Publicitario del IDC." />
+
+  <!-- Favicon minimalista vectorial GRAFIX -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230A0B0F'/%3E%3Cpath d='M24 12H12V36H36V24H24' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='square'/%3E%3Crect x='29' y='9.75' width='9.25' height='9.25' fill='%230047FF'/%3E%3C/svg%3E" />
 
   <!-- Sistema tipográfico: Space Grotesk (títulos), Inter (lectura UI) y JetBrains Mono (términos técnicos y atajos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,19 +25,20 @@
         extend: {
           colors: {
             sos: {
-              primary: '#1769AA',
-              primaryDark: '#125388',
-              secondary: '#3B91DF',
+              primary: '#0047FF',
+              primaryDark: '#0036CC',
+              secondary: '#4D82FF',
+              electricSoft: '#EEF3FF',
               coral: '#E11D48',
               coralSoft: '#FFF1F2',
               canvas: '#FFFFFF',
-              surface: '#F8F9FB',
-              subtle: '#F1F4F8',
-              ink: '#111827',
-              muted: '#52525B',
-              faint: '#71717A',
-              border: '#E5E7EB',
-              borderStrong: '#D4D4D8',
+              surface: '#F6F7FA',
+              subtle: '#EEF1F6',
+              ink: '#0A0B0F',
+              muted: '#4B5563',
+              faint: '#6B7280',
+              border: '#E4E7EC',
+              borderStrong: '#D0D5DD',
             }
           },
           fontFamily: {
@@ -43,10 +47,10 @@
             mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
           boxShadow: {
-            'subtle': '0 1px 2px rgba(17, 24, 39, 0.04)',
-            'soft': '0 6px 24px -8px rgba(17, 24, 39, 0.08)',
-            'search': '0 12px 32px -12px rgba(17, 24, 39, 0.12), 0 0 0 1px rgba(17, 24, 39, 0.06)',
-            'modal': '0 24px 64px -16px rgba(17, 24, 39, 0.24)',
+            'subtle': '0 1px 2px rgba(10, 11, 15, 0.04)',
+            'soft': '0 6px 24px -8px rgba(10, 11, 15, 0.08)',
+            'search': '0 14px 36px -14px rgba(0, 71, 255, 0.14), 0 0 0 1px rgba(10, 11, 15, 0.07)',
+            'modal': '0 24px 64px -16px rgba(10, 11, 15, 0.24)',
           }
         }
       }
@@ -56,7 +60,7 @@
   <style>
     body {
       background-color: #FFFFFF;
-      color: #111827;
+      color: #0A0B0F;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
 
@@ -91,27 +95,36 @@
     .ai-dot-1 { animation: pulseDot 1.2s infinite ease-in-out; }
     .ai-dot-2 { animation: pulseDot 1.2s infinite ease-in-out 0.18s; }
     .ai-dot-3 { animation: pulseDot 1.2s infinite ease-in-out 0.36s; }
+
+    /* Retícula vectorial minimalista inspirada en mesas de trabajo de diseño */
+    .grafix-canvas-bg {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 50% -10%, rgba(0, 71, 255, 0.10), transparent 70%),
+        radial-gradient(rgba(10, 11, 15, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-sos-primary selection:text-white min-h-screen flex flex-col">
 
   <!-- ==================== NAVEGACIÓN PRINCIPAL MINIMALISTA ==================== -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sos-border">
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-sos-border">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
 
-      <!-- Marca limpia con acento coral SOS -->
+      <!-- Marca minimalista GRAFIX (isotipo G + nodo azul eléctrico) -->
       <button type="button" data-nav="inicio" class="nav-trigger flex items-center gap-2.5 group focus:outline-none text-left">
-        <div class="w-8 h-8 rounded-lg bg-sos-ink group-hover:bg-sos-primary transition-colors flex items-center justify-center shrink-0">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" fill="#FFFFFF" />
-            <circle cx="17.25" cy="6.75" r="3.75" fill="#3B91DF" />
-            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="#FFFFFF" stroke-width="2" />
-            <path d="M13.5 17.25H21M17.25 13.5V21" stroke="#FB7185" stroke-width="2.2" stroke-linecap="round" />
+        <div class="w-9 h-9 rounded-lg bg-sos-ink group-hover:bg-sos-primary transition-colors flex items-center justify-center shrink-0 shadow-subtle">
+          <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 10H10V38H38V24H24" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" />
+            <rect x="30" y="7.5" width="10.5" height="10.5" fill="#0047FF" class="group-hover:fill-white transition-colors" />
           </svg>
         </div>
-        <div class="flex items-center gap-1.5">
-          <span class="font-display font-bold text-base tracking-tight text-sos-ink">DISEÑO</span>
-          <span class="bg-sos-coralSoft text-sos-coral font-mono font-semibold text-[11px] px-1.5 py-0.5 rounded tracking-wider">SOS</span>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-xl tracking-[-0.04em] text-sos-ink">GRAFIX</span>
+          <span class="hidden sm:inline-flex items-center font-mono text-[10px] font-semibold uppercase tracking-wider text-sos-primary bg-sos-electricSoft border border-sos-primary/15 px-2 py-0.5 rounded-md">
+            IDC
+          </span>
         </div>
       </button>
 
@@ -181,24 +194,27 @@
     <!-- ====================================================================== -->
     <section id="view-inicio" class="app-view view-enter">
 
-      <div class="border-b border-sos-border bg-gradient-to-b from-sos-surface/70 to-white">
+      <div class="border-b border-sos-border grafix-canvas-bg">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-14 pb-12 sm:pt-20 sm:pb-16 text-center">
-          <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-sos-primary mb-4">
-            Instituto de Diseño y Comunicación · IDC
-          </p>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-sos-border shadow-subtle mb-5">
+            <span class="w-2 h-2 rounded-sm bg-sos-primary"></span>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-sos-ink">
+              GRAFIX · Soporte visual rápido
+            </span>
+          </div>
 
-          <h1 class="font-display font-bold text-3xl sm:text-5xl text-sos-ink tracking-[-0.03em] leading-[1.08] mb-4">
-            Soluciones rápidas para los desafíos del diseño
+          <h1 class="font-display font-bold text-4xl sm:text-6xl text-sos-ink tracking-[-0.04em] leading-[1.04] mb-5">
+            Soluciones rápidas para los desafíos del <span class="text-sos-primary">diseño</span>
           </h1>
 
           <p class="text-sm sm:text-base text-sos-muted leading-relaxed max-w-xl mx-auto mb-9">
-            Describe lo que quieres lograr con tus propias palabras —aunque no sepas el nombre técnico— y obtén pasos claros con videos breves aquí mismo.
+            Describe lo que quieres lograr con tus propias palabras —aunque no sepas el nombre técnico— y obtén pasos claros con videos breves en una sola pantalla.
           </p>
 
           <!-- Buscador protagonista -->
-          <form id="homeCommandForm" class="bg-white rounded-2xl shadow-search p-1.5 sm:p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-2xl mx-auto">
+          <form id="homeCommandForm" class="bg-white rounded-2xl border border-sos-border focus-within:border-sos-primary focus-within:ring-4 focus-within:ring-sos-primary/10 shadow-search p-1.5 sm:p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-2xl mx-auto transition-all">
             <div class="flex-1 flex items-center gap-3 px-3.5 py-2">
-              <i class="fa-solid fa-magnifying-glass text-sos-faint text-sm shrink-0"></i>
+              <i class="fa-solid fa-magnifying-glass text-sos-primary text-sm shrink-0"></i>
               <input
                 id="homeCommandInput"
                 type="text"
@@ -207,7 +223,7 @@
                 autocomplete="off"
               />
             </div>
-            <button type="submit" class="bg-sos-ink hover:bg-sos-primary text-white font-display font-semibold text-sm px-5 py-3 rounded-xl transition-colors flex items-center justify-center gap-2 shrink-0">
+            <button type="submit" class="bg-sos-primary hover:bg-sos-primaryDark active:scale-[0.99] text-white font-display font-semibold text-sm px-6 py-3 rounded-xl transition-all flex items-center justify-center gap-2 shrink-0 shadow-subtle">
               <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
               <span>Resolver</span>
             </button>
@@ -215,26 +231,26 @@
 
           <!-- Coincidencias en vivo bajo el buscador -->
           <div id="homeLiveMatches" class="hidden max-w-2xl mx-auto mt-2.5 bg-white border border-sos-border rounded-xl shadow-soft p-2 text-left">
-            <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-sos-faint px-2.5 py-1">En la biblioteca</p>
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-sos-primary px-2.5 py-1">En la biblioteca</p>
             <div id="homeLiveMatchesList" class="space-y-0.5"></div>
           </div>
 
           <!-- Chips discretos -->
           <div class="flex flex-wrap items-center justify-center gap-2 mt-5">
-            <button type="button" class="home-quick-chip text-xs font-medium text-sos-muted hover:text-sos-ink bg-sos-surface hover:bg-sos-subtle border border-sos-border px-3 py-1.5 rounded-full transition-colors" data-prog="Illustrator" data-query="Quiero poner un texto curvado siguiendo un círculo">
+            <button type="button" class="home-quick-chip text-xs font-medium text-sos-muted hover:text-sos-primary bg-white/90 hover:bg-sos-electricSoft border border-sos-border hover:border-sos-primary/30 px-3.5 py-1.5 rounded-full transition-colors" data-prog="Illustrator" data-query="Quiero poner un texto curvado siguiendo un círculo">
               Texto curvado en círculo
             </button>
-            <button type="button" class="home-quick-chip text-xs font-medium text-sos-muted hover:text-sos-ink bg-sos-surface hover:bg-sos-subtle border border-sos-border px-3 py-1.5 rounded-full transition-colors" data-prog="Photoshop" data-query="Quiero eliminar un objeto o persona del fondo de una foto">
+            <button type="button" class="home-quick-chip text-xs font-medium text-sos-muted hover:text-sos-primary bg-white/90 hover:bg-sos-electricSoft border border-sos-border hover:border-sos-primary/30 px-3.5 py-1.5 rounded-full transition-colors" data-prog="Photoshop" data-query="Quiero eliminar un objeto o persona del fondo de una foto">
               Eliminar objeto del fondo
             </button>
-            <button type="button" class="home-quick-chip text-xs font-medium text-sos-muted hover:text-sos-ink bg-sos-surface hover:bg-sos-subtle border border-sos-border px-3 py-1.5 rounded-full transition-colors" data-prog="InDesign" data-query="Cómo preparo mi revista con sangrado y marcas de corte para imprenta">
+            <button type="button" class="home-quick-chip text-xs font-medium text-sos-muted hover:text-sos-primary bg-white/90 hover:bg-sos-electricSoft border border-sos-border hover:border-sos-primary/30 px-3.5 py-1.5 rounded-full transition-colors" data-prog="InDesign" data-query="Cómo preparo mi revista con sangrado y marcas de corte para imprenta">
               Sangrado para imprenta
             </button>
           </div>
 
           <!-- Métricas discretas en una sola línea -->
-          <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 mt-9 text-xs text-sos-faint">
-            <span><strong id="statGuidesCount" class="font-mono text-sos-ink">15</strong> guías prácticas</span>
+          <div class="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 mt-9 px-4 py-2 rounded-xl bg-white/80 border border-sos-border text-xs text-sos-faint">
+            <span><strong id="statGuidesCount" class="font-mono text-sos-primary">15</strong> guías prácticas</span>
             <span class="text-zinc-300">·</span>
             <span><strong id="statVideosCount" class="font-mono text-sos-ink">48</strong> videos integrados</span>
             <span class="text-zinc-300">·</span>
@@ -249,8 +265,9 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-sos-ink tracking-tight">¿Qué quieres lograr hoy?</h2>
-            <p class="text-sm text-sos-muted mt-1">Atajos directos para las dudas más comunes, traducidos a su nombre técnico.</p>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-sos-primary mb-1.5">Atajos directos</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-sos-ink tracking-[-0.03em]">¿Qué quieres lograr hoy?</h2>
+            <p class="text-sm text-sos-muted mt-1">Problemas reales traducidos al instante a su nombre técnico exacto.</p>
           </div>
           <button type="button" data-nav="biblioteca" class="nav-trigger inline-flex items-center gap-1.5 text-sm font-semibold text-sos-primary hover:text-sos-primaryDark">
             <span>Ver biblioteca completa</span>
@@ -259,82 +276,83 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <button type="button" data-open-guide="ai-mascara-recorte" class="intent-card group text-left bg-white hover:bg-sos-surface border border-sos-border hover:border-zinc-300 rounded-xl p-5 transition-all">
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-orange-700 bg-orange-50 px-2.5 py-0.5 rounded-full">
+          <button type="button" data-open-guide="ai-mascara-recorte" class="intent-card group text-left bg-white hover:bg-sos-surface/70 border border-sos-border hover:border-sos-primary/40 hover:shadow-soft rounded-2xl p-5 transition-all">
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-sos-ink bg-sos-surface border border-sos-border px-2.5 py-0.5 rounded-md">
                 <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>Illustrator
               </span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-zinc-300 group-hover:text-sos-ink transition-colors"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-zinc-300 group-hover:text-sos-primary transition-colors"></i>
             </div>
             <h3 class="font-display font-semibold text-[15px] text-sos-ink leading-snug mb-2 group-hover:text-sos-primary transition-colors">
               Meter una foto dentro de una forma o letra
             </h3>
-            <p class="font-mono text-[11px] text-sos-faint">Máscara de recorte · Ctrl+7</p>
+            <p class="font-mono text-[11px] text-sos-primary/80">Máscara de recorte · Ctrl+7</p>
           </button>
 
-          <button type="button" data-open-guide="ai-contornear-empaquetar" class="intent-card group text-left bg-white hover:bg-sos-surface border border-sos-border hover:border-zinc-300 rounded-xl p-5 transition-all">
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-orange-700 bg-orange-50 px-2.5 py-0.5 rounded-full">
+          <button type="button" data-open-guide="ai-contornear-empaquetar" class="intent-card group text-left bg-white hover:bg-sos-surface/70 border border-sos-border hover:border-sos-primary/40 hover:shadow-soft rounded-2xl p-5 transition-all">
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-sos-ink bg-sos-surface border border-sos-border px-2.5 py-0.5 rounded-md">
                 <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>Illustrator
               </span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-zinc-300 group-hover:text-sos-ink transition-colors"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-zinc-300 group-hover:text-sos-primary transition-colors"></i>
             </div>
             <h3 class="font-display font-semibold text-[15px] text-sos-ink leading-snug mb-2 group-hover:text-sos-primary transition-colors">
               Mis tipografías cambian al abrir en otra PC
             </h3>
-            <p class="font-mono text-[11px] text-sos-faint">Crear contornos y Empaquetar</p>
+            <p class="font-mono text-[11px] text-sos-primary/80">Crear contornos y Empaquetar</p>
           </button>
 
-          <button type="button" data-open-guide="ps-recorte-cabello" class="intent-card group text-left bg-white hover:bg-sos-surface border border-sos-border hover:border-zinc-300 rounded-xl p-5 transition-all">
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full">
+          <button type="button" data-open-guide="ps-recorte-cabello" class="intent-card group text-left bg-white hover:bg-sos-surface/70 border border-sos-border hover:border-sos-primary/40 hover:shadow-soft rounded-2xl p-5 transition-all">
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-sos-ink bg-sos-surface border border-sos-border px-2.5 py-0.5 rounded-md">
                 <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>Photoshop
               </span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-zinc-300 group-hover:text-sos-ink transition-colors"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-zinc-300 group-hover:text-sos-primary transition-colors"></i>
             </div>
             <h3 class="font-display font-semibold text-[15px] text-sos-ink leading-snug mb-2 group-hover:text-sos-primary transition-colors">
               Quito el fondo pero quedan bordes blancos en el cabello
             </h3>
-            <p class="font-mono text-[11px] text-sos-faint">Seleccionar y aplicar máscara</p>
+            <p class="font-mono text-[11px] text-sos-primary/80">Seleccionar y aplicar máscara</p>
           </button>
 
-          <button type="button" data-open-guide="id-sangrado-marcas" class="intent-card group text-left bg-white hover:bg-sos-surface border border-sos-border hover:border-zinc-300 rounded-xl p-5 transition-all">
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-pink-700 bg-pink-50 px-2.5 py-0.5 rounded-full">
+          <button type="button" data-open-guide="id-sangrado-marcas" class="intent-card group text-left bg-white hover:bg-sos-surface/70 border border-sos-border hover:border-sos-primary/40 hover:shadow-soft rounded-2xl p-5 transition-all">
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-sos-ink bg-sos-surface border border-sos-border px-2.5 py-0.5 rounded-md">
                 <span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span>InDesign
               </span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-zinc-300 group-hover:text-sos-ink transition-colors"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-zinc-300 group-hover:text-sos-primary transition-colors"></i>
             </div>
             <h3 class="font-display font-semibold text-[15px] text-sos-ink leading-snug mb-2 group-hover:text-sos-primary transition-colors">
               Al cortar mi folleto o afiche quedan filos blancos
             </h3>
-            <p class="font-mono text-[11px] text-sos-faint">Sangrado (Bleed 3mm) + Marcas</p>
+            <p class="font-mono text-[11px] text-sos-primary/80">Sangrado (Bleed 3mm) + Marcas</p>
           </button>
 
-          <button type="button" data-open-guide="ai-rgb-cmyk" class="intent-card group text-left bg-white hover:bg-sos-surface border border-sos-border hover:border-zinc-300 rounded-xl p-5 transition-all">
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full">
+          <button type="button" data-open-guide="ai-rgb-cmyk" class="intent-card group text-left bg-white hover:bg-sos-surface/70 border border-sos-border hover:border-sos-primary/40 hover:shadow-soft rounded-2xl p-5 transition-all">
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-sos-ink bg-sos-surface border border-sos-border px-2.5 py-0.5 rounded-md">
                 <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>Color / Imprenta
               </span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-zinc-300 group-hover:text-sos-ink transition-colors"></i>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-zinc-300 group-hover:text-sos-primary transition-colors"></i>
             </div>
             <h3 class="font-display font-semibold text-[15px] text-sos-ink leading-snug mb-2 group-hover:text-sos-primary transition-colors">
               Mis colores brillantes se ven apagados al imprimir
             </h3>
-            <p class="font-mono text-[11px] text-sos-faint">Modo CMYK · Colores de prueba</p>
+            <p class="font-mono text-[11px] text-sos-primary/80">Modo CMYK · Colores de prueba</p>
           </button>
 
-          <button type="button" data-nav="asistente" class="nav-trigger group text-left bg-sos-ink hover:bg-zinc-800 border border-sos-ink rounded-xl p-5 transition-all text-white">
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-rose-200 bg-white/10 px-2.5 py-0.5 rounded-full">
-                <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Asistente IA
+          <button type="button" data-nav="asistente" class="nav-trigger group relative overflow-hidden text-left bg-sos-ink hover:bg-black border border-sos-ink rounded-2xl p-5 transition-all text-white shadow-soft">
+            <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-sos-primary/35 blur-2xl group-hover:bg-sos-primary/50 transition-colors"></div>
+            <div class="relative z-10 flex items-center justify-between mb-3.5">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-white bg-sos-primary px-2.5 py-0.5 rounded-md">
+                <i class="fa-solid fa-sparkles text-[10px]"></i> Asistente IA
               </span>
-              <i class="fa-solid fa-arrow-right text-xs text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 transition-all"></i>
+              <i class="fa-solid fa-arrow-right text-xs text-sos-secondary group-hover:text-white group-hover:translate-x-0.5 transition-all"></i>
             </div>
-            <h3 class="font-display font-semibold text-[15px] text-white leading-snug mb-2">
+            <h3 class="relative z-10 font-display font-semibold text-[15px] text-white leading-snug mb-2">
               Tengo otro problema o quiero subir una captura
             </h3>
-            <p class="font-mono text-[11px] text-zinc-400">Diagnóstico visual + videos</p>
+            <p class="relative z-10 font-mono text-[11px] text-zinc-400">Diagnóstico visual + videos</p>
           </button>
         </div>
 
@@ -577,7 +595,7 @@
                 <div class="flex items-center justify-center gap-1.5 mb-2">
                   <span class="w-2 h-2 rounded-full bg-sos-ink ai-dot-1"></span>
                   <span class="w-2 h-2 rounded-full bg-sos-primary ai-dot-2"></span>
-                  <span class="w-2 h-2 rounded-full bg-sos-coral ai-dot-3"></span>
+                  <span class="w-2 h-2 rounded-full bg-sos-secondary ai-dot-3"></span>
                 </div>
                 <p class="font-display font-semibold text-sm text-sos-ink">Preparando tu solución paso a paso...</p>
               </div>
@@ -869,7 +887,7 @@
 
             <div id="suggestionsEmpty" class="hidden border border-dashed border-sos-borderStrong rounded-2xl p-10 text-center">
               <h3 class="font-display font-semibold text-sm text-sos-ink">Sin sugerencias aún</h3>
-              <p class="text-xs text-sos-faint mt-1">Propón la primera guía que te gustaría sumar a DISEÑO SOS.</p>
+              <p class="text-xs text-sos-faint mt-1">Propón la primera guía que te gustaría sumar a GRAFIX.</p>
             </div>
           </div>
         </div>
@@ -881,9 +899,13 @@
   <!-- ==================== FOOTER LIMPIO ==================== -->
   <footer class="bg-white border-t border-sos-border py-7 mt-auto">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div class="text-xs text-sos-faint">
-        <span class="font-display font-bold text-sos-ink">DISEÑO SOS</span>
-        <span class="mx-1.5">·</span>
+      <div class="flex items-center gap-2 text-xs text-sos-faint">
+        <svg width="16" height="16" viewBox="0 0 48 48" fill="none" aria-hidden="true" class="shrink-0">
+          <path d="M24 10H10V38H38V24H24" stroke="#0A0B0F" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter" />
+          <rect x="30" y="7.25" width="10.75" height="10.75" fill="#0047FF" />
+        </svg>
+        <span class="font-display font-bold tracking-tight text-sos-ink">GRAFIX</span>
+        <span class="mx-1">·</span>
         <span>Diseño Publicitario · Instituto de Diseño y Comunicación (IDC)</span>
       </div>
       <div class="flex flex-wrap items-center gap-5 text-xs font-medium text-sos-muted">
@@ -1040,7 +1062,7 @@
 
       <div class="p-5 space-y-4">
         <p class="text-xs text-sos-muted leading-relaxed">
-          Al publicar <strong>DISEÑO SOS</strong> en GitHub Pages o abrirlo desde tu computadora, solo necesitas pegar tu clave gratuita de Google AI Studio. Se guarda <strong>únicamente en este dispositivo</strong>.
+          Al publicar <strong>GRAFIX</strong> en GitHub Pages o abrirlo desde tu computadora, solo necesitas pegar tu clave gratuita de Google AI Studio. Se guarda <strong>únicamente en este dispositivo</strong>.
         </p>
 
         <ol class="space-y-2 text-xs text-sos-ink bg-sos-surface border border-sos-border rounded-xl p-3.5">
@@ -1203,7 +1225,7 @@
       } catch (e) {}
     }
 
-    const SYSTEM_INSTRUCTION = `Eres el Asistente Técnico de DISEÑO SOS, una plataforma educativa creada para estudiantes de Diseño Publicitario del Instituto de Diseño y Comunicación (IDC).
+    const SYSTEM_INSTRUCTION = `Eres el Asistente Técnico de GRAFIX, una plataforma educativa creada para jóvenes diseñadores (18 a 30 años) y estudiantes de Diseño Publicitario del Instituto de Diseño y Comunicación (IDC).
 Tu especialidad es entender consultas escritas en lenguaje cotidiano (incluso cuando el estudiante no conoce el nombre técnico) y analizar capturas de pantalla o imágenes de referencia en programas como Illustrator, Photoshop, InDesign, Premiere Pro, After Effects, Figma, Affinity y Producción gráfica.
 
 Reglas clave:
@@ -2228,7 +2250,7 @@ Reglas clave:
     function activateVideoSlot(slotEl) {
       const platform = slotEl.getAttribute('data-platform') || 'youtube';
       const mediaId = slotEl.getAttribute('data-media-id');
-      const title = slotEl.getAttribute('data-media-title') || 'Video tutorial DISEÑO SOS';
+      const title = slotEl.getAttribute('data-media-title') || 'Video tutorial GRAFIX';
       if (!mediaId || slotEl.dataset.playing === 'true') return;
 
       slotEl.dataset.playing = 'true';
@@ -2547,14 +2569,14 @@ No inventes URLs: incluye solo videos reales encontrados en la búsqueda.`
         const active = btn.getAttribute('data-nav') === viewName;
         const isAi = btn.getAttribute('data-nav') === 'asistente';
         btn.className = active
-          ? `nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors bg-sos-subtle text-sos-ink${isAi ? ' flex items-center gap-1.5' : ''}`
+          ? `nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors bg-sos-electricSoft text-sos-primary${isAi ? ' flex items-center gap-1.5' : ''}`
           : `nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-sos-muted hover:text-sos-ink hover:bg-sos-surface${isAi ? ' flex items-center gap-1.5' : ''}`;
       });
 
       el.mobileNavTabs.forEach((btn) => {
         const active = btn.getAttribute('data-nav') === viewName;
         btn.className = active
-          ? 'mobile-nav-tab w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-3 bg-sos-subtle text-sos-ink transition-colors'
+          ? 'mobile-nav-tab w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-3 bg-sos-electricSoft text-sos-primary transition-colors'
           : 'mobile-nav-tab w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-3 text-sos-muted hover:bg-sos-surface hover:text-sos-ink transition-colors';
       });
 
@@ -2991,7 +3013,7 @@ No inventes URLs: incluye solo videos reales encontrados en la búsqueda.`
         herramientasClave: programTools[program] || [program, goalType],
         diagnostico: hasImage
           ? `Para analizar capturas en vivo se necesita la IA conectada en servidor (Vercel). Mientras tanto, aquí tienes el flujo base en ${program} (${version}) y videos relacionados para resolverlo rápido.`
-          : `Respuesta generada con el modo rápido local de DISEÑO SOS para ${program} (${version}). Revisa estos pasos de verificación y los videos breves en la pestaña Videos.`,
+          : `Respuesta generada con el modo rápido local de GRAFIX para ${program} (${version}). Revisa estos pasos de verificación y los videos breves en la pestaña Videos.`,
         pasos: [
           `Duplica tu capa o guarda una copia de respaldo en **${program}** antes de aplicar cambios destructivos.`,
           `Verifica en el panel **Capas** que el elemento no esté bloqueado, oculto o agrupado dentro de otra máscara.`,
@@ -3115,7 +3137,7 @@ Devuelve una respuesta clara en JSON estructurado adaptada a este estudiante del
             result: fallback,
             createdAt: Date.now()
           });
-          showToast('Respondido con el modo rápido local de DISEÑO SOS');
+          showToast('Respondido con el modo rápido local de GRAFIX');
         } else if (err.message === 'INVALID_API_KEY') {
           el.aiErrorText.textContent = 'La clave de IA guardada no es válida o venció. Revísala en "Configurar IA".';
           el.aiErrorConfigBtn.classList.remove('hidden');
@@ -3831,7 +3853,7 @@ Devuelve una respuesta clara en JSON estructurado adaptada a este estudiante del
         tmp.innerHTML = s;
         return `${i + 1}. ${tmp.textContent}`;
       }).join('\n');
-      copyTextToClipboard(`DISEÑO SOS (${g.program})\n${g.title}\n\n${plain}\n\nTip: ${g.tip}`);
+      copyTextToClipboard(`GRAFIX (${g.program})\n${g.title}\n\n${plain}\n\nTip: ${g.tip}`);
     });
 
     el.modalBookmarkBtn.addEventListener('click', () => {
@@ -3923,7 +3945,7 @@ Devuelve una respuesta clara en JSON estructurado adaptada a este estudiante del
     el.aiCopyStepsBtn.addEventListener('click', () => {
       if (!state.aiLastStructured) return;
       const r = state.aiLastStructured;
-      const txt = `DISEÑO SOS (${el.aiProgram.value} - ${el.aiVersion.value})\nTérmino técnico: ${r.terminoTecnico}\n\n${(r.pasos || []).map((p, i) => `${i + 1}. ${p}`).join('\n')}\n\nRecomendación: ${r.tip}`;
+      const txt = `GRAFIX (${el.aiProgram.value} - ${el.aiVersion.value})\nTérmino técnico: ${r.terminoTecnico}\n\n${(r.pasos || []).map((p, i) => `${i + 1}. ${p}`).join('\n')}\n\nRecomendación: ${r.tip}`;
       copyTextToClipboard(txt);
     });
 
